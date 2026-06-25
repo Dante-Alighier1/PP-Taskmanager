@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Список задач
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Все задачи</h1>
+
+<div class="row">
+
+    {% for task in tasks %}
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ task.title }}
+                    </h5>
+
+                    <p class="card-text">
+                        {{ task.description }}
+                    </p>
+
+                    <p>
+                        <strong>Статус:</strong>
+                        {{ task.get_status_display }}
+                    </p>
+
+                    {% if task.deadline %}
+                        <p>
+                            <strong>Срок:</strong>
+                            {{ task.deadline }}
+                        </p>
+                    {% endif %}
+
+                    {% if task.assigned_to %}
+                        <p>
+                            <strong>Исполнитель:</strong>
+                            {{ task.assigned_to.username }}
+                        </p>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>Задач пока нет.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

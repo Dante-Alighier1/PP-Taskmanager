@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Мои задачи
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Мои задачи</h1>
+
+<div class="row">
+
+    {% for task in tasks %}
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <h5>
+                        {{ task.title }}
+                    </h5>
+
+                    <p>
+                        {{ task.description }}
+                    </p>
+
+                    <p>
+                        <strong>Статус:</strong>
+                        {{ task.get_status_display }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>У вас нет задач.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
