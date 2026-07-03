@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Проверка задач
+{% endblock %}
+
+{% block page_title %}
+Проверка задач
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Проверка задач</h1>
+
+<div class="row">
+
+    {% for task in tasks %}
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card h-100">
+
+                <div class="card-body d-flex flex-column">
+
+                    <div class="mb-2">
+                        {% if task.project %}
+                            <span class="badge bg-light text-dark border">
+                                {{ task.project.department.name }}
+                            </span>
+                            <span class="badge bg-secondary">
+                                {{ task.project.name }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">
+                                Без проекта
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <h5 class="card-title">
+                        {{ task.title }}
+                    </h5>
+
+                    <p class="card-text">
+                        {{ task.description }}
+                    </p>
+
+                    <p>
+                        <strong>Исполнитель:</strong>
+                        {% if task.assigned_to.profile.full_name %}
+                            {{ task.assigned_to.profile.full_name }}
+                        {% else %}
+                            {{ task.assigned_to.username }}
+                        {% endif %}
+                    </p>
+
+                    {% if task.deadline %}
+                        <p>
+                            <strong>Срок:</strong>
+                            {{ task.deadline }}
+                        </p>
+                    {% endif %}
+
+                    {% if task.teacher_comment %}
+                        <p>
+                            <strong>Комментарий исполнителя:</strong>
+                            {{ task.teacher_comment }}
+                        </p>
+                    {% endif %}
+
+                    <div class="mt-auto">
+
+                        <form
+                            method="post"
+                            action="{% url 'approve_task' task.id %}"
+                            class="d-inline">
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="btn btn-success">
+                                Выполнено
+                            </button>
+                        </form>
+
+                        <form
+                            method="post"
+                            action="{% url 'request_task_revision' task.id %}"
+                            class="mt-3">
+                            {% csrf_token %}
+
+                            <label
+                                for="manager-comment-{{ task.id }}"
+                                class="form-label">
+                                Что нужно доработать
+                            </label>
+
+                            <textarea
+                                id="manager-comment-{{ task.id }}"
+                                name="manager_comment"
+                                class="form-control mb-2"
+                                rows="3"
+                                required></textarea>
+
+                            <button
+                                type="submit"
+                                class="btn btn-warning">
+                                Доработать
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>Задач на проверке пока нет.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Мои сотрудники
+{% endblock %}
+
+{% block page_title %}
+Мои сотрудники
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Мои сотрудники</h1>
+
+<div class="row mb-4">
+
+    {% for department in departments %}
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title mb-0">
+                            {{ department.name }}
+                        </h5>
+                        <span class="badge bg-primary">
+                            {{ department.teacher_count }}
+                        </span>
+                    </div>
+
+                    <p class="card-text text-muted mb-0">
+                        {{ department.description }}
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Сотрудник</th>
+                        <th>Email</th>
+                        <th>Телефон</th>
+                        <th>Текущий отдел</th>
+                        <th>Переместить</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for teacher in teachers %}
+                        <tr>
+                            <td>
+                                {% if teacher.profile.full_name %}
+                                    {{ teacher.profile.full_name }}
+                                    <div class="text-muted small">
+                                        {{ teacher.username }}
+                                    </div>
+                                {% else %}
+                                    {{ teacher.username }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if teacher.email %}
+                                    {{ teacher.email }}
+                                {% else %}
+                                    <span class="text-muted">Не указан</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if teacher.profile.phone %}
+                                    {{ teacher.profile.phone }}
+                                {% else %}
+                                    <span class="text-muted">Не указан</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if teacher.profile.department %}
+                                    {{ teacher.profile.department.name }}
+                                {% else %}
+                                    <span class="text-muted">Без отдела</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form
+                                    method="post"
+                                    action="{% url 'update_teacher_department' teacher.id %}"
+                                    class="d-flex gap-2">
+                                    {% csrf_token %}
+
+                                    <select name="department" class="form-select">
+                                        <option value="">
+                                            Без отдела
+                                        </option>
+
+                                        {% for department in departments %}
+                                            <option
+                                                value="{{ department.id }}"
+                                                {% if teacher.profile.department.id == department.id %}selected{% endif %}>
+                                                {{ department.name }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-primary">
+                                        Сохранить
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-muted">
+                                Сотрудников пока нет.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

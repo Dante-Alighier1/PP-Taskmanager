@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Личный кабинет
+{% endblock %}
+
+{% block page_title %}
+Личный кабинет
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Личный кабинет</h1>
+
+<div class="row">
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card">
+
+            <div class="card-body text-center">
+
+                {% if profile.photo %}
+                    <img
+                        src="{{ profile.photo.url }}"
+                        alt="Фотография пользователя"
+                        class="img-fluid rounded mb-3"
+                        style="max-height: 260px; object-fit: cover;">
+                {% else %}
+                    <div class="bg-light border rounded p-5 mb-3 text-muted">
+                        Фото не загружено
+                    </div>
+                {% endif %}
+
+                <h4>
+                    {% if profile.full_name %}
+                        {{ profile.full_name }}
+                    {% else %}
+                        {{ user.username }}
+                    {% endif %}
+                </h4>
+
+                <p class="mb-1">
+                    <strong>Логин:</strong> {{ user.username }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Роль:</strong> {{ role }}
+                </p>
+
+                {% if user.email %}
+                    <p class="mb-1">
+                        <strong>Email:</strong> {{ user.email }}
+                    </p>
+                {% endif %}
+
+                {% if profile.phone %}
+                    <p class="mb-1">
+                        <strong>Телефон:</strong> {{ profile.phone }}
+                    </p>
+                {% endif %}
+
+                {% if profile.manager %}
+                    <p class="mb-1">
+                        <strong>Руководитель:</strong> {{ profile.manager.username }}
+                    </p>
+                {% endif %}
+
+                {% if profile.department %}
+                    <p class="mb-1">
+                        <strong>Отдел:</strong> {{ profile.department.name }}
+                    </p>
+                {% endif %}
+
+                {% if profile.birth_date %}
+                    <p class="mb-0">
+                        <strong>Дата рождения:</strong> {{ profile.birth_date }}
+                    </p>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-8 mb-4">
+
+        <div class="card">
+
+            <div class="card-header">
+                <h3>Редактирование данных</h3>
+            </div>
+
+            <div class="card-body">
+
+                <form method="post" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    {{ user_form.as_p }}
+                    {{ profile_form.as_p }}
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
+                        Сохранить
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -2,12 +2,30 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    path(
+        'accounts/signup/',
+        views.signup,
+        name='signup'
+    ),
+
+    path(
+        'accounts/profile/',
+        views.profile,
+        name='profile'
+    ),
+
     path('', views.task_list, name='task_list'),
 
     path(
         'tasks/create/',
         views.create_task,
         name='create_task'
+    ),
+
+    path(
+        'projects/create/',
+        views.create_project,
+        name='create_project'
     ),
 
     path(
@@ -26,6 +44,36 @@ urlpatterns = [
         'my-tasks/',
         views.my_tasks,
         name='my_tasks'
+    ),
+
+    path(
+        'my-teachers/',
+        views.my_teachers,
+        name='my_teachers'
+    ),
+
+    path(
+        'teachers/<int:user_id>/department/',
+        views.update_teacher_department,
+        name='update_teacher_department'
+    ),
+
+    path(
+        'reviews/',
+        views.review_tasks,
+        name='review_tasks'
+    ),
+
+    path(
+        'tasks/<int:task_id>/approve/',
+        views.approve_task,
+        name='approve_task'
+    ),
+
+    path(
+        'tasks/<int:task_id>/revision/',
+        views.request_task_revision,
+        name='request_task_revision'
     ),
 
     path(

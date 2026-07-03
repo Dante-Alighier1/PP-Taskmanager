@@ -4,6 +4,10 @@
 Мои задачи
 {% endblock %}
 
+{% block page_title %}
+Мои задачи
+{% endblock %}
+
 {% block content %}
 
 <h1 class="mb-4">Мои задачи</h1>
@@ -14,15 +18,15 @@
 
         <div class="col-md-6 mb-4">
 
-            <div class="card">
+            <div class="card h-100">
 
-                <div class="card-body">
+                <div class="card-body d-flex flex-column">
 
-                    <h5>
+                    <h5 class="card-title">
                         {{ task.title }}
                     </h5>
 
-                    <p>
+                    <p class="card-text">
                         {{ task.description }}
                     </p>
 
@@ -30,6 +34,96 @@
                         <strong>Статус:</strong>
                         {{ task.get_status_display }}
                     </p>
+
+                    {% if task.deadline %}
+                        <p>
+                            <strong>Срок:</strong>
+                            {{ task.deadline }}
+                        </p>
+                    {% endif %}
+
+                    {% if task.teacher_comment %}
+                        <p>
+                            <strong>Ваш комментарий:</strong>
+                            {{ task.teacher_comment }}
+                        </p>
+                    {% endif %}
+
+                    {% if task.manager_comment and task.status == 'revision' %}
+                        <div class="alert alert-warning">
+                            <strong>Комментарий руководителя:</strong>
+                            {{ task.manager_comment }}
+                        </div>
+                    {% endif %}
+
+                    {% if task.status == 'submitted' %}
+                        <div class="alert alert-info">
+                            Задача отправлена руководителю на проверку.
+                        </div>
+                    {% endif %}
+
+                    {% if task.status == 'completed' %}
+                        <div class="alert alert-success">
+                            Руководитель подтвердил выполнение задачи.
+                        </div>
+                    {% endif %}
+
+                    <div class="mt-auto">
+
+                        {% if task.status == 'accepted' or task.status == 'revision' %}
+                            <form
+                                method="post"
+                                action="{% url 'start_task' task.id %}"
+                                class="d-inline">
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary">
+                                    В процессе
+                                </button>
+                            </form>
+                        {% endif %}
+
+                        {% if task.status == 'accepted' %}
+                            <form
+                                method="post"
+                                action="{% url 'decline_task' task.id %}"
+                                class="d-inline">
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-outline-danger">
+                                    Отказаться
+                                </button>
+                            </form>
+                        {% endif %}
+
+                        {% if task.status == 'in_progress' %}
+                            <form
+                                method="post"
+                                action="{% url 'complete_task' task.id %}"
+                                class="d-inline">
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-success">
+                                    Отправить на проверку
+                                </button>
+                            </form>
+                        {% endif %}
+
+                        {% if task.status != 'completed' and task.status != 'submitted' %}
+                            <a
+                                href="{% url 'edit_comment' task.id %}"
+                                class="btn btn-secondary">
+                                Комментарий
+                            </a>
+                        {% endif %}
+
+                    </div>
 
                 </div>
 

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Выход
+{% endblock %}
+
+{% block page_title %}
+Сеанс завершен
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-card">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="mb-0">Вы вышли из аккаунта</h3>
+        </div>
+
+        <div class="card-body">
+            <p class="text-muted">
+                Для продолжения работы войдите снова.
+            </p>
+
+            <a
+                href="{% url 'login' %}"
+                class="btn btn-primary">
+                Войти
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
