@@ -238,6 +238,14 @@
                                     class="btn btn-primary">
                                     Редактировать
                                 </a>
+
+                                {% if task.status == 'new' %}
+                                    <a
+                                        href="{% url 'delete_task' task.id %}"
+                                        class="btn btn-outline-danger">
+                                        Удалить
+                                    </a>
+                                {% endif %}
                             {% endif %}
 
                         </div>
